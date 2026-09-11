@@ -5,7 +5,7 @@ requires-python = "==3.13.2"
 dependencies = [
     "beartype>=0.19",
     "matplotlib>=3.9.0",
-    "mlflow>=2.20.0",
+    "mlflow>=3.15.0",  # CVE-2026-8147, CVE-2026-64849, GHSA-gqvg-gmmx-x4hm, PYSEC-2026-3686
     "numpy>=2.0.0",
     "pandera[polars]>=0.22.0",
     "pandas>=2.2.0",
@@ -25,9 +25,18 @@ dependencies = [
 
 [tool.uv]
 constraint-dependencies = [
-    "urllib3>=2.7.0",   # CVE-2026-44431, CVE-2026-44432
-    "gitpython>=3.1.50", # CVE-2026-42215, CVE-2026-42284, CVE-2026-44244, GHSA-mv93-w799-cj2w
-    "mako>=1.3.12",     # CVE-2026-44307
+    "urllib3>=2.7.0",       # CVE-2026-44431, CVE-2026-44432
+    "gitpython>=3.1.59",    # CVE-2026-42215, CVE-2026-42284, CVE-2026-44244, GHSA-mv93-w799-cj2w, 22 CVEs in 3.1.50 (CVE-2026-67323 .. CVE-2026-78679)
+    "mako>=1.3.12",         # CVE-2026-44307
+    "aiohttp>=3.14.3",      # 14 CVEs in 3.13.5 (CVE-2026-34993 .. CVE-2026-69244)
+    "click>=8.3.3",         # CVE-2026-7246
+    "cryptography>=50.0.0", # CVE-2026-69247, CVE-2026-69248, CVE-2026-69249, GHSA-537c-gmf6-5ccf
+    "idna>=3.15",           # CVE-2026-45409
+    "msgpack>=1.2.1",       # CVE-2026-57585
+    "pillow>=12.3.0",       # 13 CVEs in 12.2.0 (CVE-2026-54058 .. CVE-2026-59205)
+    "pyasn1>=0.6.4",        # CVE-2026-59884, CVE-2026-59885, CVE-2026-59886
+    "sqlparse>=0.6.0",      # CVE-2026-54284, CVE-2026-59893, CVE-2026-59894, CVE-2026-71491, CVE-2026-84305
+    "starlette>=1.3.1",     # CVE-2026-48710, CVE-2026-48817, CVE-2026-48818, CVE-2026-54282, CVE-2026-54283
 ]
 
 [dependency-groups]
@@ -43,7 +52,7 @@ dev = [
     "pip-audit>=2.6.1",
     "pytest-cov>=6.0.0",
     "deptry>=0.23.0",
-    "pip>=26.1",  # CVE-2026-6357
+    "pip>=26.2",  # CVE-2026-6357, CVE-2026-8643, CVE-2026-13346
     "testcontainers[postgres]>=4.12.0",
     "ty>=0.0.18",
     "types-pyyaml>=6.0",
@@ -56,7 +65,7 @@ format = "black ."
 lint = "ruff check"
 typecheck = "ty check"
 audit-src = "bandit -r src/* -s B101"
-audit-packages = "pip-audit --ignore-vuln GHSA-4xh5-x5gv-qwph --ignore-vuln GHSA-wf7f-8fxf-xfxc --ignore-vuln GHSA-58qw-9mgm-455v"
+audit-packages = "pip-audit"
 security = ["audit-src", "audit-packages"]
 checks = ["depcheck", "format", "lint", "typecheck", "security"]
 unit = "pytest -vv src/*"
